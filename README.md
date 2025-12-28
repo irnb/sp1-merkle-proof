@@ -25,9 +25,23 @@ sp1-merkle-proof/
 
 ## Prerequisites
 
-- Install Rust (https://rustup.rs/)
-- Install SP1: `curl -sSL https://sp1.succinct.xyz/install | bash`
-- Add SP1 to your PATH: `export PATH="$HOME/.sp1/bin:$PATH"`
+**Important:** SP1 installation is required to build and run this project.
+
+1. Install Rust: https://rustup.rs/
+2. Install SP1 toolchain:
+   ```bash
+   curl -sSL https://sp1.succinct.xyz/install | bash
+   ```
+3. Add SP1 to your PATH:
+   ```bash
+   export PATH="$HOME/.sp1/bin:$PATH"
+   ```
+4. Verify installation:
+   ```bash
+   cargo prove --version
+   ```
+
+If `cargo prove` is not found, the SP1 toolchain is not properly installed and the project will not build.
 
 ## Build and Run
 
@@ -75,11 +89,46 @@ To use your own Merkle tree:
 1. Modify the host program to use your own Merkle root, leaf, and proof
 2. The guest program should work with any valid Merkle proof using Keccak-256
 
+## Features
+
+- **Robust Error Handling**: Comprehensive validation of hex inputs with clear error messages
+- **Detailed Documentation**: Inline comments explaining the Merkle verification algorithm
+- **Visual Tree Representation**: Example includes a diagram showing the Merkle tree structure
+- **Test Suite**: Unit tests for hex conversion and validation functions
+- **Performance Metrics**: Timing information for proof generation and verification
+
+## Code Quality
+
+The implementation includes:
+
+- Proper error handling with Result types
+- Comprehensive inline documentation
+- Example Merkle tree structure visualization
+- Input validation for all hex strings
+- Clear separation between host and guest programs
+- Unit tests for utility functions
+
 ## Advanced Usage
 
 - For larger Merkle trees, you may need to optimize the guest program
 - SP1 provides precompiles for common cryptographic operations that can accelerate proof generation
 - For production use, consider using the SP1 Prover Network instead of generating proofs locally
+
+## Troubleshooting
+
+### Build Errors
+
+If you encounter build errors like "no such command: prove":
+- Ensure SP1 is installed: `curl -sSL https://sp1.succinct.xyz/install | bash`
+- Add SP1 to PATH: `export PATH="$HOME/.sp1/bin:$PATH"`
+- Verify with: `cargo prove --version`
+
+### Network Errors During Build
+
+If the build fails downloading verification keys:
+- Check your internet connection
+- Try building again (the download may have been interrupted)
+- Ensure you have sufficient disk space
 
 ## Resources
 
